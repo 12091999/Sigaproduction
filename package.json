@@ -3,7 +3,7 @@
     "type": "module",
     "scripts": {
         "dev": "concurrently --kill-others --names rust,go,queue,vite --prefix-colors blue,yellow,green,magenta \"npm run dev:server\" \"npm run dev:api\" \"npm run dev:queue\" \"npm run dev:vite\"",
-        "dev:api": "node backend/dev-api.mjs",
+        "dev:api": "nodemon --watch backend/cmd/api --ext go --delay 300ms --exec \"node backend/dev-api.mjs\"",
         "dev:server": "nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
         "dev:queue": "nodemon --watch src --watch database/migrations --watch database/schema --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,sql,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
         "dev:vite": "vp dev",
