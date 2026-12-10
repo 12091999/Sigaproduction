@@ -33,24 +33,26 @@ export const serviceCatalogClient = {
 
 
     save: async (organizerId: IdParam, category: ServiceCatalogCategory, payload: ServiceCatalogPayload, itemId?: IdParam) => {
-        const form = new FormData();
-        Object.entries(payload).forEach(([key, value]) => {
-            if (key === "metadata" && value && typeof value === "object") {
-                Object.entries(value).forEach(([metadataKey, metadataValue]) => {
-                    form.append(`metadata[${metadataKey}]`, String(metadataValue ?? ""));
-                });
-                return;
-            }
-            if (value !== null && value !== undefined && key !== "image") {
-                form.append(key, key === "available" ? (value ? "1" : "0") : String(value));
-            }
-        });
-        if (payload.image) form.append("image", payload.image);
-
         const path = pathFor(organizerId, category) + (itemId ? `/${itemId}` : "");
-        const response = await api.post<GenericDataResponse<ServiceCatalogItem>>(path, form, {
-            headers: {"Content-Type": "multipart/form-data"},
-        });
+        const {image, ...fields} = payload;
+        const body = image ? new FormData() : fields;
+
+        if (image && body instanceof FormData) {
+            Object.entries(fields).forEach(([key, value]) => {
+                if (key === "metadata" && value && typeof value === "object") {
+                    Object.entries(value).forEach(([metadataKey, metadataValue]) => {
+                        body.append(`metadata[${metadataKey}]`, String(metadataValue ?? ""));
+                    });
+                    return;
+                }
+                if (value !== null && value !== undefined) {
+                    body.append(key, key === "available" ? (value ? "1" : "0") : String(value));
+                }
+            });
+            body.append("image", image);
+        }
+
+        const response = await api.post<GenericDataResponse<ServiceCatalogItem>>(path, body);
         return response.data;
     },
 
