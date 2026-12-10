@@ -57,7 +57,9 @@ export const serviceCatalogClient = {
             body.append("image", image);
         }
 
-        const response = await api.post<GenericDataResponse<ServiceCatalogItem>>(path, body);
+        const response = await api.post<GenericDataResponse<ServiceCatalogItem>>(path, body, {
+            headers: image ? {"Content-Type": "multipart/form-data"} : undefined,
+        });
         return response.data;
     },
 
