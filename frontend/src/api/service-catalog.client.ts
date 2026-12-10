@@ -35,10 +35,15 @@ export const serviceCatalogClient = {
     save: async (organizerId: IdParam, category: ServiceCatalogCategory, payload: ServiceCatalogPayload, itemId?: IdParam) => {
         const path = pathFor(organizerId, category) + (itemId ? `/${itemId}` : "");
         const {image, ...fields} = payload;
-        const body = image ? new FormData() : fields;
+        const normalizedFields = {
+            ...fields,
+            name: fields.name.trim(),
+            unit: fields.unit.trim() || "paket",
+        };
+        const body = image ? new FormData() : normalizedFields;
 
         if (image && body instanceof FormData) {
-            Object.entries(fields).forEach(([key, value]) => {
+            Object.entries(normalizedFields).forEach(([key, value]) => {
                 if (key === "metadata" && value && typeof value === "object") {
                     Object.entries(value).forEach(([metadataKey, metadataValue]) => {
                         body.append(`metadata[${metadataKey}]`, String(metadataValue ?? ""));

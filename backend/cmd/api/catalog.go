@@ -87,8 +87,16 @@ func (s *catalogStore) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.Method == http.MethodPost && itemID == 0 {
 		var item service
-		if err := decodeBody(r, &item); err != nil || strings.TrimSpace(item.Name) == "" || strings.TrimSpace(item.Unit) == "" {
-			writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Invalid service payload"})
+		if err := decodeBody(r, &item); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Could not read service payload: " + err.Error()})
+			return
+		}
+		if strings.TrimSpace(item.Name) == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Service name is required"})
+			return
+		}
+		if strings.TrimSpace(item.Unit) == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Service unit is required"})
 			return
 		}
 		item.ID, item.OrganizerID, item.ServiceCategory = s.nextID, organizerID, parts[3]
@@ -119,8 +127,16 @@ func (s *catalogStore) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		if r.Method == http.MethodPost || r.Method == http.MethodPut || r.Method == http.MethodPatch {
 			var updated service
-			if err := decodeBody(r, &updated); err != nil || strings.TrimSpace(updated.Name) == "" || strings.TrimSpace(updated.Unit) == "" {
-				writeJSON(w, 400, map[string]string{"message": "Invalid service payload"})
+			if err := decodeBody(r, &updated); err != nil {
+				writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Could not read service payload: " + err.Error()})
+				return
+			}
+			if strings.TrimSpace(updated.Name) == "" {
+				writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Service name is required"})
+				return
+			}
+			if strings.TrimSpace(updated.Unit) == "" {
+				writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Service unit is required"})
 				return
 			}
 			updated.ID, updated.OrganizerID, updated.ServiceCategory = item.ID, organizerID, parts[3]
