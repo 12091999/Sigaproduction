@@ -1,0 +1,56 @@
+@use "../../../styles/mixins";
+
+.skipLink {
+  position: fixed; top: 8px; left: 8px; z-index: 300;
+  padding: 8px 14px; border-radius: var(--hi-radius-lg);
+  background: #fff; color: var(--hi-text); font-weight: 600;
+  text-decoration: none; transform: translateY(calc(-100% - 16px));
+  &:focus { transform: none; }
+}
+
+.container {
+  display: grid;
+  grid-template-areas: "sidebar topbar" "sidebar main";
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
+  width: 100%; height: 100vh; height: 100dvh;
+  min-width: 0; min-height: 0; overflow: hidden;
+  direction: ltr;
+
+  &.closed {
+    grid-template-areas: "topbar" "main";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (max-width: 991px) {
+    grid-template-areas: "topbar" "main";
+    grid-template-columns: minmax(0, 1fr);
+    &.closed { grid-template-areas: "topbar" "main"; grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+.main {
+  grid-area: main; min-width: 0; min-height: 0;
+  padding: var(--hi-spacing-lg); padding-bottom: calc(var(--hi-spacing-lg) + 40px);
+  overflow: auto; background-color: var(--hi-color-gray);
+  @include mixins.scrollbar;
+  &:focus { outline: none; }
+  @media (max-width: 767px) { padding: 16px 16px 56px; }
+}
+
+.overlay { position: fixed; inset: 0; z-index: 150; background: transparent; }
+
+.sidebarOpen, .sidebarClose {
+  position: fixed; top: 50%; left: 12px; z-index: 5;
+  display: flex; width: 32px; height: 32px; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,.15); border-radius: 50%;
+  background: #090b12; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  transform: translateY(-50%); transition: background-color .2s ease, transform .2s ease;
+  &:hover { background: #ff1744; transform: translateY(-50%) scale(1.05); }
+  @media (max-width: 991px) { display: none; }
+}
+
+
+/* CV.SIGAPRODUCTION: desktop sidebar is part of the grid; no page-dimming layer. */
+.overlay { background: transparent; }
+@media (min-width: 992px) { .overlay { display: none; } }
