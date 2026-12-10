@@ -15,7 +15,7 @@ import {LoadingContainer} from "../../common/LoadingContainer";
 import {OrganizerCreateForm} from "../../forms/OrganizerForm";
 import {useConfirmEmailWithCode} from "../../../mutations/useConfirmEmailWithCode.ts";
 import {useResendEmailConfirmation} from "../../../mutations/useResendEmailConfirmation.ts";
-import {IconCalendarRepeat, IconClock, IconMailCheck, IconSparkles} from "@tabler/icons-react";
+import {IconCalendarRepeat, IconClock, IconMailCheck} from "@tabler/icons-react";
 import {showError, showSuccess} from "../../../utilites/notifications.tsx";
 import {DateTimePicker} from "@mantine/dates";
 import dayjs from "dayjs";
@@ -465,7 +465,6 @@ export const CreateEvent = ({progressInfo}: {
                             fullWidth
                             size="lg"
                             loading={eventMutation.isPending}
-                            leftSection={eventMutation.isPending ? null : <IconSparkles size={20}/>}
                             className={classes.primaryButton}
                             disabled={eventMutation.isPending || !selectedCategory}
                             aria-label={eventMutation.isPending ? t`Creating your event, please wait` : t`Continue to next step`}
@@ -479,7 +478,6 @@ export const CreateEvent = ({progressInfo}: {
     );
 }
 
-// Helper function to get progress information
 const getProgressInfo = (requiresVerification: boolean, currentStep: 'verification' | 'organizer' | 'event') => {
     const totalSteps = requiresVerification ? 3 : 2;
     let currentStepNumber = 1;
@@ -532,7 +530,7 @@ const Welcome = () => {
                     </div>
                     <h1 className={classes.welcomeTitle}>
                         <Trans>
-                            Welcome to {getConfig("VITE_APP_NAME", "VC.SIGAPRODUCTION")}, {userData?.first_name} ðŸ‘‹
+                            Welcome to {getConfig("VITE_APP_NAME", "VC.SIGAPRODUCTION")}, {userData?.first_name}
                         </Trans>
                     </h1>
                 </div>

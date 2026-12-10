@@ -31,10 +31,6 @@ export const ErrorDisplay = () => {
             />
             <Box className={classes.wrapper}>
 
-                {/* Animated background elements */}
-                <div className={classes.backgroundOrb1}/>
-                <div className={classes.backgroundOrb2}/>
-
                 <Container size="md" className={classes.root}>
                     <Stack gap="xl" align="center">
                         <Image
@@ -58,8 +54,7 @@ export const ErrorDisplay = () => {
                                 component={NavLink}
                                 to="/"
                                 leftSection={<IconHome size={18}/>}
-                                variant="gradient"
-                                gradient={{from: 'primary', to: 'secondary'}}
+                                color="primary"
                                 className={classes.button}
                             >
                                 {t`Go to home page`}

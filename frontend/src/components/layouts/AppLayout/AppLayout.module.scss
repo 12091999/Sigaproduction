@@ -35,18 +35,18 @@
   overflow: auto; background-color: var(--hi-color-gray);
   @include mixins.scrollbar;
   &:focus { outline: none; }
-  @media (max-width: 767px) { padding: 16px 16px 56px; }
+  @media (max-width: 767px) { padding: 16px 14px calc(24px + env(safe-area-inset-bottom)); }
 }
 
 .overlay { position: fixed; inset: 0; z-index: 150; background: transparent; }
 
 .sidebarOpen, .sidebarClose {
   position: fixed; top: 50%; left: 12px; z-index: 5;
-  display: flex; width: 32px; height: 32px; align-items: center; justify-content: center;
-  border: 1px solid rgba(255,255,255,.15); border-radius: 50%;
-  background: #090b12; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  display: flex; width: 44px; height: 44px; align-items: center; justify-content: center;
+  border: 1px solid var(--hi-color-border); border-radius: 6px;
+  background: #fff; color: var(--hi-text); box-shadow: 0 1px 3px rgba(0,0,0,.08);
   transform: translateY(-50%); transition: background-color .2s ease, transform .2s ease;
-  &:hover { background: #ff1744; transform: translateY(-50%) scale(1.05); }
+  &:hover { background: var(--hi-surface-muted); transform: translateY(-50%); }
   @media (max-width: 991px) { display: none; }
 }
 

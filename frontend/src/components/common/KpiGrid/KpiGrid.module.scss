@@ -1,13 +1,11 @@
 @use "../../../styles/mixins.scss";
 
 .grid {
-  background-color: var(--hi-color-border);
-  border: 0.5px solid var(--hi-color-border);
-  border-radius: var(--hi-radius-card);
-  overflow: hidden;
+  background: transparent;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.5px;
+  column-gap: 1.5rem;
+  row-gap: 0;
 
   @include mixins.respond-above(lg) {
     > :last-child:nth-child(3n + 1) {
@@ -35,8 +33,9 @@
 }
 
 .cell {
-  background-color: var(--hi-color-white);
-  padding: 16px;
+  background: transparent;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hi-color-border);
   display: flex;
   flex-direction: column;
 }

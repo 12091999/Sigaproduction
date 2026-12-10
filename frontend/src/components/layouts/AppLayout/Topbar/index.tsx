@@ -31,7 +31,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             <div className={classes.topBarMain}>
                 <div className={classes.burger}>
                     <Burger
-                        color={'#fff'}
+                        color={'var(--hi-text)'}
                         opened={sidebarOpen}
                         onClick={() => setSidebarOpen(!sidebarOpen)}
                         size={'sm'}
@@ -39,10 +39,11 @@ export const Topbar: React.FC<TopbarProps> = ({
                         aria-expanded={sidebarOpen}
                         aria-controls="app-manage-sidebar"
                     />
+                    <span className={classes.burgerLabel}>{t`Menu`}</span>
                 </div>
                 <div className={classes.logo}>
                     <NavLink to={ `/manage/events` }>
-                        <img src="/logos/vc-sigaproduction-icon.svg" alt="" />
+                        <img src="/logos/cv-sigaproduction-icon.svg" alt="" />
                         <span>{getConfig("VITE_APP_NAME", "CV.SIGAPRODUCTION")}</span>
                     </NavLink>
                 </div>

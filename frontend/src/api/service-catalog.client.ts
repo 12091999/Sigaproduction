@@ -27,16 +27,8 @@ const pathFor = (organizerId: IdParam, category: ServiceCatalogCategory) =>
 
 export const serviceCatalogClient = {
         all: async (organizerId: IdParam, category: ServiceCatalogCategory): Promise<GenericDataResponse<ServiceCatalogItem[]>> => {
-        try {
-            const response = await api.get<GenericDataResponse<ServiceCatalogItem[]>>(pathFor(organizerId, category));
-            return response.data;
-        } catch (error) {
-            console.warn(`Fallback data dipakai untuk ${category}:`, error);
-            // Ganti `DEFAULT_SERVICES` dengan nama variabel objek default di file tempat kamu menemukan "studio-music" tadi
-            return {
-                data: [], // atau DEFAULT_SERVICES[category] ?? []
-            };
-        }
+        const response = await api.get<GenericDataResponse<ServiceCatalogItem[]>>(pathFor(organizerId, category));
+        return response.data;
     },
 
 

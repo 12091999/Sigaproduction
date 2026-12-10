@@ -2,7 +2,7 @@
 
 .topBar {
   grid-area: topbar;
-  background: linear-gradient(180deg, #10121a 0%, #08090d 100%);
+  background: var(--hi-surface);
   display: flex;
   flex-direction: column;
   transition: box-shadow 0.3s ease;
@@ -28,7 +28,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    border-top-left-radius: var(--hi-radius-lg);
+    border-top-left-radius: 0;
     border-bottom: 1px solid var(--hi-color-border);
     position: relative;
     z-index: 5;
@@ -134,19 +134,33 @@
   }
 
   &.withShadow {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 1px 4px rgba(24, 28, 32, 0.08);
   }
 
   .burger {
-    --burger-color: var(--hi-color-white);
+    --burger-color: var(--hi-text);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     flex-shrink: 0;
+
+    :global(.mantine-Burger-root) {
+      min-width: 44px;
+      min-height: 44px;
+    }
     @media (min-width: 992px) {
       display: none;
     }
   }
 
+  .burgerLabel {
+    color: var(--hi-color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
   .logo {
-    color: var(--hi-color-white);
+    color: var(--hi-text);
     font-weight: bold;
     font-size: 1.2em;
     display: flex;
@@ -175,11 +189,11 @@
   .menu {
     display: flex;
     align-items: center;
-    color: var(--hi-color-white);
+    color: var(--hi-text);
   }
 }
 
-/* CV.SIGAPRODUCTION branded header alignment */
+/* Keep the compact logo lockup readable at the mobile breakpoint. */
 .topBar .logo a { align-items: center; gap: 9px; text-decoration: none; }
-.topBar .logo img { display: block; width: auto; height: 36px; object-fit: contain; }
-.topBar .logo span { color: #fff; font-size: 0.88rem; font-weight: 700; letter-spacing: .035em; white-space: nowrap; }
+.topBar .logo img { display: block; width: 34px; height: 34px; object-fit: contain; }
+.topBar .logo span { color: var(--hi-text); font-size: 0.88rem; font-weight: 700; letter-spacing: .01em; white-space: nowrap; max-width: clamp(7ch, 26vw, 12ch); overflow: hidden; text-overflow: ellipsis; }

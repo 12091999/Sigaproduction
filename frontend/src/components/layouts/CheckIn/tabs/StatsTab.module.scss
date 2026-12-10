@@ -10,12 +10,11 @@
 }
 
 .hero {
-  background: var(--hi-gradient);
-  border-radius: 20px;
+  background: var(--hi-ink);
+  border-radius: var(--hi-radius-lg);
   padding: 22px 20px;
   color: #fff;
   margin-bottom: 14px;
-  box-shadow: 0 10px 30px rgba(64, 41, 108, 0.28);
 }
 
 .heroCount {

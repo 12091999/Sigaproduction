@@ -119,8 +119,7 @@ const OrderCard = ({order}: { order: Order }) => {
                 <Button
                     component={NavLink}
                     to={orderUrl}
-                    variant="gradient"
-                    gradient={{ from: 'grape', to: 'pink', deg: 90 }}
+                    color="primary"
                     size="sm"
                     leftSection={<IconExternalLink size={16}/>}
                 >

@@ -330,7 +330,7 @@ export default function ServiceCategory() {
     const saveMutation = useSaveOrganizerServiceCatalogItem();
     const deleteMutation = useDeleteOrganizerServiceCatalogItem();
     const apiItems = data?.data ?? [];
-    const items = apiItems.length > 0 ? apiItems : (defaultCatalogItems[slug] ?? []);
+    const items = isError ? [] : apiItems.length > 0 ? apiItems : (defaultCatalogItems[slug] ?? []);
     const [selected, setSelected] = useState<ServiceCatalogItem | null>(null);
     const [editing, setEditing] = useState<ServiceCatalogItem | null>(null);
     const [opened, modal] = useDisclosure(false);

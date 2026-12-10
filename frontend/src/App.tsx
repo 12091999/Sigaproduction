@@ -1,5 +1,5 @@
 import React, {FC, PropsWithChildren, useEffect} from "react";
-import {MantineProvider, v8CssVariablesResolver} from "@mantine/core";
+import {Loader, MantineProvider, v8CssVariablesResolver} from "@mantine/core";
 import {Notifications} from "@mantine/notifications";
 import {i18n} from "@lingui/core";
 import {I18nProvider} from "@lingui/react";
@@ -54,7 +54,7 @@ export const App: FC<
                     width: "100vw",
                     height: "100vh",
                     position: "fixed",
-                    background: "#090B12",
+                    background: "var(--hi-color-gray)",
                     zIndex: 1000,
                     display: isLoadedOnBrowser ? "none" : "flex",
                     alignItems: "center",
@@ -64,11 +64,7 @@ export const App: FC<
                 }}
             >
                 <img src={getConfig("VITE_APP_LOGO_LIGHT", "/logos/vc-sigaproduction-horizontal-light.svg")} alt="CV.SIGAPRODUCTION" style={{width: "min(280px, 72vw)", height: "auto"}} />
-                <div aria-label="Loading" style={{display: "flex", alignItems: "center", gap: "5px", height: "38px"}}>
-                    {Array.from({length: 9}, (_, index) => <span key={index} style={{display: "block", width: "5px", height: `${14 + ((index * 17) % 25)}px`, borderRadius: "5px", background: index % 2 ? "#1677FF" : "#FF1744", animation: "sigaBootPulse .8s ease-in-out infinite alternate", animationDelay: `${index * 70}ms`}} />)}
-                </div>
-                <span style={{color: "#9CA6B8", fontSize: "11px", fontWeight: 700, letterSpacing: "2px"}}>MUSIC • EVENT • CREATIVE • PRODUCTION</span>
-                <style>{"@keyframes sigaBootPulse { from { transform: scaleY(.45); opacity:.65 } to { transform: scaleY(1); opacity:1 } }"}</style>
+                <Loader color={props.themeColors.primary[7]} size="sm" aria-label="Loading" />
             </div>}
             <MantineProvider
                 cssVariablesResolver={v8CssVariablesResolver}

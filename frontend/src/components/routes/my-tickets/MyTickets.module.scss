@@ -18,10 +18,7 @@
     margin: 20px 0 12px;
     font-size: 2rem;
     font-weight: 700;
-    background: linear-gradient(90deg, var(--mantine-color-secondary-5) 0%, var(--mantine-color-primary-6) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--hi-text);
 
     @include mixins.respond-below(md) {
       font-size: 1.5rem;
@@ -66,7 +63,7 @@
 
 .orderCard {
   position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease;
   border: 1px solid var(--mantine-color-gray-2);
 
   @media (prefers-color-scheme: dark) {
@@ -74,11 +71,9 @@
   }
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-color: var(--mantine-color-secondary-5);
 
     @media (prefers-color-scheme: dark) {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
   }
 
@@ -89,7 +84,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--mantine-color-secondary-5) 0%, var(--mantine-color-primary-6) 100%);
+    background: var(--mantine-color-primary-6);
     border-radius: var(--mantine-radius-md) var(--mantine-radius-md) 0 0;
   }
 }

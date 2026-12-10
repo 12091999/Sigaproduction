@@ -34,6 +34,8 @@ const SidebarToggleButton: React.FC<SidebarToggleButtonProps> = ({open, onClick}
         <UnstyledButton
             className={open ? classes.sidebarOpen : classes.sidebarClose}
             onClick={onClick}
+            aria-expanded={open}
+            aria-controls="app-manage-sidebar"
         >
             <Icon size={16}/>
             <VisuallyHidden>{label}</VisuallyHidden>

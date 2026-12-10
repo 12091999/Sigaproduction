@@ -96,9 +96,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className={classes.logo}>
                 <NavLink to={`/manage/events`}>
                     <img
-                        src={sidebarOpen === false ? "/logos/cv-sigaproduction-icon.svg" : getConfig("VITE_APP_LOGO_LIGHT", "/logos/cv-sigaproduction-horizontal-light.svg")} style={{ height: sidebarOpen === false ? "34px" : "38px", width: "auto", maxWidth: "100%", objectFit: "contain", display: "block" }}
-                        alt={t`${getConfig("VITE_APP_NAME", "CV.SIGAPRODUCTION")} logo`}
+                        src="/logos/cv-sigaproduction-icon.svg"
+                        style={{height: "34px", width: "34px", objectFit: "contain", display: "block"}}
+                        alt=""
                     />
+                    {sidebarOpen !== false && <span className={classes.logoLabel}>{getConfig("VITE_APP_NAME", "CV.SIGAPRODUCTION")}</span>}
                 </NavLink>
             </div>
             <nav className={classes.nav} aria-label={t`Main navigation`}>
