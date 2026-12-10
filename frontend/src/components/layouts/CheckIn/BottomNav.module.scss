@@ -15,10 +15,14 @@
   display: flex;
   gap: 4px;
   padding: 6px;
-  background: #fff;
-  border: 1px solid var(--hi-color-border);
-  border-radius: var(--hi-radius-lg);
-  box-shadow: 0 4px 16px rgba(15, 20, 30, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+  box-shadow:
+    0 10px 30px rgba(15, 10, 30, 0.18),
+    0 2px 6px rgba(15, 10, 30, 0.08);
   width: min(420px, calc(100vw - 24px));
 }
 
@@ -32,7 +36,7 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  border-radius: var(--hi-radius-sm);
+  border-radius: 999px;
   color: var(--hi-color-gray-dark);
   cursor: pointer;
   font-family: inherit;
@@ -63,8 +67,9 @@
 }
 
 .active {
-  background: var(--hi-primary);
+  background: var(--hi-gradient);
   color: #fff;
+  box-shadow: 0 6px 18px rgba(64, 41, 108, 0.35);
 }
 
 @media (max-width: 480px) {

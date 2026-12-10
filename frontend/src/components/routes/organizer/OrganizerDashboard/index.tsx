@@ -1,4 +1,4 @@
-﻿import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import {useAccess} from "../../../../hooks/useAccess.ts";
 import {NavLink, useParams} from "react-router";
 import {Button, Menu, SegmentedControl, Skeleton, UnstyledButton} from '@mantine/core';
@@ -321,7 +321,7 @@ export const OrganizerDashboard = () => {
                                 const customerName = [order.first_name, order.last_name].filter(Boolean).join(' ');
                                 const orderStatus = formatOrderStatus(order);
                                 const initials = orderInitials(order.first_name, order.last_name);
-                                const avatarColor = orderAvatarColor(order.id);
+                                const gradient = orderGradient(order.id);
                                 return (
                                     <NavLink
                                         key={order.id}
@@ -331,7 +331,7 @@ export const OrganizerDashboard = () => {
                                         <div className={classes.orderCard}>
                                             <div
                                                 className={classes.orderAvatar}
-                                                style={{background: avatarColor}}
+                                                style={{background: gradient}}
                                             >
                                                 {initials || <IconReceipt size={20}/>}
                                             </div>
@@ -447,15 +447,20 @@ const formatOrderStatus = (order: Order): {label: string; tone: StatusTone} => {
     return {label: order.status ?? t`Unknown`, tone: 'muted'};
 };
 
-const orderAvatarColors = [
-    'var(--mantine-color-primary-7)',
-    'var(--mantine-color-secondary-7)',
-    'var(--hi-ink)',
+const orderAvatarGradients = [
+    'linear-gradient(135deg, var(--mantine-color-violet-5) 0%, var(--mantine-color-indigo-5) 100%)',
+    'linear-gradient(135deg, var(--mantine-color-pink-5) 0%, var(--mantine-color-grape-5) 100%)',
+    'linear-gradient(135deg, var(--mantine-color-blue-5) 0%, var(--mantine-color-cyan-5) 100%)',
+    'linear-gradient(135deg, var(--mantine-color-teal-5) 0%, var(--mantine-color-green-5) 100%)',
+    'linear-gradient(135deg, var(--mantine-color-orange-5) 0%, var(--mantine-color-yellow-5) 100%)',
+    'linear-gradient(135deg, var(--mantine-color-indigo-5) 0%, var(--mantine-color-blue-5) 100%)',
+    'linear-gradient(135deg, var(--mantine-color-grape-5) 0%, var(--mantine-color-violet-5) 100%)',
+    'linear-gradient(135deg, var(--mantine-color-cyan-5) 0%, var(--mantine-color-teal-5) 100%)',
 ];
 
-const orderAvatarColor = (orderId: Order['id']): string => {
+const orderGradient = (orderId: Order['id']): string => {
     const idNum = typeof orderId === 'number' ? orderId : Number(orderId ?? 0);
-    return orderAvatarColors[Math.abs(idNum) % orderAvatarColors.length];
+    return orderAvatarGradients[Math.abs(idNum) % orderAvatarGradients.length];
 };
 
 const orderInitials = (firstName?: string, lastName?: string): string => {

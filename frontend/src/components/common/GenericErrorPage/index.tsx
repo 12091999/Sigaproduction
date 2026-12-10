@@ -39,6 +39,10 @@ export const GenericErrorPage: React.FC<GenericErrorPageProps> = ({
                 ]}
             />
             <Box className={classes.wrapper}>
+                {/* Animated background elements */}
+                <div className={classes.backgroundOrb1}/>
+                <div className={classes.backgroundOrb2}/>
+
                 <Container size="md" className={classes.root}>
                     <Stack gap="xl" align="center">
 
@@ -67,7 +71,8 @@ export const GenericErrorPage: React.FC<GenericErrorPageProps> = ({
                                     component="a"
                                     href={buttonUrl}
                                     leftSection={buttonIcon}
-                                    color="primary"
+                                    variant="gradient"
+                                    gradient={{from: '#FF1744', to: '#1677FF'}}
                                     className={classes.button}
                                 >
                                     {buttonText}

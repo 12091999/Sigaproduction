@@ -6,7 +6,7 @@
   }
 
   min-height: 100vh;
-  background: var(--hi-color-gray);
+  background: var(--hi-gradient);
   padding: 3rem 1rem;
   display: flex;
   flex-direction: column;
@@ -31,6 +31,7 @@
   }
 }
 
+// Header Section
 .welcomeHeader {
   text-align: center;
   margin-bottom: 2rem;
@@ -61,7 +62,7 @@
 .welcomeTitle {
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--hi-text);
+  color: var(--hi-color-white);
   margin: 0;
   line-height: 1.2;
 
@@ -70,24 +71,27 @@
   }
 }
 
+// Clean Main Card
 .welcomeCard {
   background: var(--hi-color-white);
   border-radius: 16px !important;
   overflow: hidden;
-  box-shadow: none !important;
-  border: 1px solid var(--hi-color-border) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  border: none !important;
 
   @media (max-width: 768px) {
     border-radius: 12px !important;
-    box-shadow: none !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
   }
 }
 
+// Clean focus styles
 .categoryCard:focus-visible {
   outline: 2px solid var(--hi-primary);
   outline-offset: 2px;
 }
 
+// Clean Step Layout
 .stepContainer {
   padding: 1.5rem 2rem;
 
@@ -96,6 +100,7 @@
   }
 }
 
+// Progress Container
 .progressContainer {
   margin-bottom: 2rem;
 
@@ -104,6 +109,7 @@
   }
 }
 
+// Progress Bar
 .progressBar {
   width: 100%;
   height: 6px;
@@ -115,7 +121,7 @@
 
 .progressFill {
   height: 100%;
-  background: var(--mantine-color-primary-6);
+  background: var(--hi-gradient);
   border-radius: 3px;
   transition: width 0.3s ease;
 }
@@ -162,12 +168,14 @@
     max-width: 100%;
   }
 
+  // Reduce stack gaps on mobile
   :global(.mantine-Stack-root) {
     @media (max-width: 768px) {
       gap: 1rem !important;
     }
   }
 
+  // Clean, minimal form inputs (exclude PinInput)
   :global(.mantine-DateTimePicker-input),
   :global(.mantine-TextInput-input),
   :global(.mantine-Select-input) {
@@ -200,6 +208,7 @@
     }
   }
 
+  // Clean labels (exclude PinInput)
   :global(.mantine-DateTimePicker-label),
   :global(.mantine-TextInput-label),
   :global(.mantine-Select-label) {
@@ -210,6 +219,7 @@
   }
 }
 
+// Clean Category Grid
 .categoryGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -220,6 +230,7 @@
   }
 }
 
+// Mobile dropdown for categories
 .categoryDropdown {
   display: none;
 
@@ -287,6 +298,7 @@
   }
 }
 
+// Email Verification Specific
 .emailDisplay {
   background: var(--hi-color-gray);
   border: 1px solid var(--hi-color-gray-2);
@@ -311,6 +323,7 @@
 }
 
 .pinInput {
+  // Clean PinInput styling
   :global(.mantine-PinInput-input) {
     border: 1px solid var(--hi-color-gray-2);
     border-radius: 8px;
@@ -324,6 +337,7 @@
       outline: none;
     }
 
+    // Force smaller size on mobile
     @media (max-width: 768px) {
       width: 36px !important;
       font-size: 1rem !important;
@@ -341,6 +355,7 @@
   }
 }
 
+// Form Elements
 
 .dateTimeGrid {
   display: grid;
@@ -354,6 +369,7 @@
     gap: 1rem;
   }
 
+  // Enhanced DateTimePicker and Select styling
   :global(.mantine-DateTimePicker-root),
   :global(.mantine-Select-root) {
     width: 100%;
@@ -369,6 +385,7 @@
     cursor: pointer;
   }
 
+  // Clean dropdown styling
   :global(.mantine-Select-dropdown) {
     border: 1px solid var(--hi-color-gray-2) !important;
     border-radius: 8px !important;
@@ -460,6 +477,7 @@
 }
 
 
+// Clean button
 .primaryButton {
   background: var(--hi-primary) !important;
   border: none !important;
@@ -471,7 +489,7 @@
   margin-top: 1em;
 
   &:hover:not(:disabled) {
-    background: var(--hi-primary) !important;
+    background: color-mix(in srgb, var(--hi-primary) 85%, var(--hi-primary-alt) 15%) !important;
     transform: translateY(-1px) !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
   }
@@ -486,6 +504,7 @@
   }
 }
 
+// Clean Skip Section
 .skipSection {
   margin-top: 1.5rem;
 

@@ -1,5 +1,6 @@
 @use "../../../styles/mixins.scss";
 
+// Customer Section (Sticky Left)
 .customerDetails {
   display: flex;
   flex-direction: column;
@@ -43,6 +44,7 @@
   max-width: 280px;
 }
 
+// Order Details Section
 .orderDetails {
   display: flex;
   flex-direction: column;
@@ -118,6 +120,7 @@
   white-space: nowrap;
 }
 
+// Items Section
 .itemsBadge {
   display: inline-flex;
   align-items: center;
@@ -130,6 +133,7 @@
   font-weight: 500;
 }
 
+// Amount Section
 .amountDetails {
   display: flex;
   flex-direction: column;
@@ -170,6 +174,7 @@
   }
 }
 
+// Payment Section
 .paymentStatus {
   display: inline-flex;
   align-items: center;
@@ -178,6 +183,7 @@
   color: var(--mantine-color-dimmed);
 }
 
+// Status Section
 .statusBadge {
   display: inline-flex;
   align-items: center;
@@ -219,12 +225,14 @@
   }
 }
 
+// Actions Section
 .actionsMenu {
   display: flex;
   align-items: center;
   justify-content: flex-end;
 }
 
+// Action menu helpers (for mobile/desktop)
 .action {
   .desktopAction {
     display: block;
@@ -241,6 +249,7 @@
   }
 }
 
+// Mobile Card Layout (preserve existing mobile view)
 .orderCard {
   display: flex;
   flex-direction: row;

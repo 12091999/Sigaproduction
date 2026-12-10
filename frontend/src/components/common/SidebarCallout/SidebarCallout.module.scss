@@ -1,17 +1,36 @@
 @use "../../../styles/mixins.scss";
 
 .calloutBox {
-  background: var(--hi-surface);
-  border: 1px solid var(--hi-color-border);
-  border-radius: var(--hi-radius-md);
-  padding: 16px;
-  text-align: left;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
   position: relative;
   overflow: hidden;
-}
-
-.calloutBox:has(.closeButton) {
-  padding-top: 52px;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(255, 182, 193, 0.15) 0%, transparent 70%);
+    animation: pulse 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(0.9);
+      opacity: 0.3;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.6;
+    }
+  }
 }
 
 .closeButton {
@@ -19,14 +38,12 @@
   top: 8px;
   right: 8px;
   z-index: 2;
-  color: var(--hi-color-text-muted);
-  min-width: 44px;
-  min-height: 44px;
+  color: rgba(255, 255, 255, 0.6);
   transition: all 0.2s ease;
   
   &:hover {
-    color: var(--hi-text);
-    background: var(--hi-surface-muted);
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.1);
   }
 }
 
@@ -36,21 +53,22 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  background: color-mix(in srgb, var(--mantine-color-primary-5) 12%, white);
-  border-radius: var(--hi-radius-sm);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
   margin-bottom: 12px;
   position: relative;
   z-index: 1;
   
   svg {
-    color: var(--mantine-color-primary-7);
+    color: white;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
   }
 }
 
 .calloutTitle {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--hi-text);
+  color: white;
   margin: 0 0 8px 0;
   position: relative;
   z-index: 1;
@@ -58,7 +76,7 @@
 
 .calloutText {
   font-size: 0.875rem;
-  color: var(--hi-color-text-muted);
+  color: rgba(255, 255, 255, 0.9);
   margin: 0 0 16px 0;
   line-height: 1.5;
   position: relative;
@@ -66,8 +84,8 @@
 }
 
 .calloutButton {
-  background: var(--mantine-color-primary-7) !important;
-  border: 1px solid var(--mantine-color-primary-7) !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
   color: white !important;
   font-weight: 600;
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -75,7 +93,8 @@
   z-index: 1;
   
   &:hover {
-    background: var(--mantine-color-primary-8) !important;
+    background: rgba(255, 255, 255, 0.25) !important;
     transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
   }
 }

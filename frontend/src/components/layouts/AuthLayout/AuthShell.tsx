@@ -8,9 +8,34 @@ import {getConfig} from "../../../utilites/config.ts";
 import {isHiEvents} from "../../../utilites/helpers.ts";
 import {showInfo} from "../../../utilites/notifications.tsx";
 
+const getTickerFeatures = () => [
+    t`Recurring events`,
+    t`Instant Stripe payouts`,
+    t`Custom branding`,
+    t`QR code check-in`,
+    t`Waitlist`,
+    t`Promo codes`,
+    t`Real-time analytics`,
+    t`Email & scheduled messages`,
+    t`Embeddable widget`,
+    t`Affiliate program`,
+    t`Team collaboration`,
+    t`Custom questions`,
+    t`Webhook integrations`,
+    t`Full data ownership`,
+    t`Multiple ticket types`,
+    t`Capacity management`,
+];
+
 const FeaturePanel = () => {
+    const tickerFeatures = getTickerFeatures();
+    const tickerLoop = [...tickerFeatures, ...tickerFeatures];
+
     return (
         <div className={classes.rightPanel}>
+            <div className={classes.noise}/>
+            <div className={classes.rings}/>
+
             <div className={classes.panelInner}>
                 <h1 className={classes.heroTitle}>
                     <span className={classes.heroBold}>Studio III</span>
@@ -18,12 +43,24 @@ const FeaturePanel = () => {
                 </h1>
 
                 <div className={classes.brandScene} aria-hidden="true">
+                    <div className={classes.brandGlow}/>
                     <div className={classes.equalizer}>
                         {Array.from({length: 40}, (_, i) => i).map((bar) => <span key={bar} />)}
                     </div>
                     <div className={classes.divisionGrid}>
                         <span>STUDIO 3 MUSIC</span><span>SIGA PRO</span><span>SIGA MERCH</span>
                     </div>
+                </div>
+            </div>
+
+            <div className={classes.ticker} aria-hidden="true">
+                <div className={classes.tickerTrack}>
+                    {tickerLoop.map((item, i) => (
+                        <span key={i} className={classes.tickerItem}>
+                            {item}
+                            <span className={classes.tickerDot}/>
+                        </span>
+                    ))}
                 </div>
             </div>
         </div>

@@ -12,8 +12,12 @@
 .cardCongrats {
   margin-top: 8px;
   padding: 36px 36px 24px;
-  background: var(--hi-color-white);
-  border-color: var(--hi-color-border);
+  background:
+    radial-gradient(120% 140% at 0% 0%, var(--hi-accent-brand-soft) 0%, transparent 55%),
+    radial-gradient(100% 120% at 100% 100%, var(--hi-accent-brand-soft) 0%, transparent 60%),
+    var(--hi-color-white);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+  border-color: transparent;
 
   @include mixins.respond-below(md) {
     padding: 28px 20px 18px;

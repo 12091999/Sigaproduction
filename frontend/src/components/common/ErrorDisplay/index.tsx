@@ -1,4 +1,4 @@
-﻿import {t} from "@lingui/core/macro";
+import {t} from "@lingui/core/macro";
 import {Box, Button, Container, Image, rem, Stack, Text, Title} from '@mantine/core';
 import {IconHome} from '@tabler/icons-react';
 import classes from './ErrorDisplay.module.scss';
@@ -31,6 +31,10 @@ export const ErrorDisplay = () => {
             />
             <Box className={classes.wrapper}>
 
+                {/* Animated background elements */}
+                <div className={classes.backgroundOrb1}/>
+                <div className={classes.backgroundOrb2}/>
+
                 <Container size="md" className={classes.root}>
                     <Stack gap="xl" align="center">
                         <Image
@@ -54,7 +58,8 @@ export const ErrorDisplay = () => {
                                 component={NavLink}
                                 to="/"
                                 leftSection={<IconHome size={18}/>}
-                                color="primary"
+                                variant="gradient"
+                                gradient={{from: 'primary', to: 'secondary'}}
                                 className={classes.button}
                             >
                                 {t`Go to home page`}

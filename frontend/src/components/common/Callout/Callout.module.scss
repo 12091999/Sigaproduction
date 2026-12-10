@@ -4,7 +4,7 @@
   gap: 12px;
   align-items: flex-start;
   padding: 14px 16px;
-  border-radius: var(--hi-radius-md);
+  border-radius: 14px;
   margin-bottom: 16px;
   overflow: hidden;
   background: #fff;
@@ -16,28 +16,28 @@
 }
 
 .info {
-  background: color-mix(in srgb, var(--mantine-color-primary-5) 6%, white);
-  border-color: color-mix(in srgb, var(--mantine-color-primary-5) 22%, white);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--mantine-color-primary-5) 6%, #fff), #fff 55%);
+  border-color: color-mix(in srgb, var(--mantine-color-primary-5) 22%, transparent);
 }
 
 .tip {
-  background: #fff8e8;
-  border-color: #edcf8a;
+  background: linear-gradient(135deg, color-mix(in srgb, #f59f00 8%, #fff), #fff 55%);
+  border-color: color-mix(in srgb, #f59f00 26%, transparent);
 }
 
 .warning {
-  background: #fff1ef;
-  border-color: #edbcb7;
+  background: linear-gradient(135deg, color-mix(in srgb, #e03131 8%, #fff), #fff 55%);
+  border-color: color-mix(in srgb, #e03131 28%, transparent);
 }
 
 .danger {
-  background: #fff1ef;
-  border-color: #e5aaa4;
+  background: color-mix(in srgb, #e03131 6%, #fff);
+  border-color: color-mix(in srgb, #e03131 32%, transparent);
 }
 
 .success {
-  background: #edf8f2;
-  border-color: #b4dfc6;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--hi-color-money-green) 10%, #fff), #fff 55%);
+  border-color: color-mix(in srgb, var(--hi-color-money-green) 30%, transparent);
 }
 
 .iconWrap {
@@ -106,8 +106,8 @@
   position: absolute;
   top: 8px;
   right: 8px;
-  width: 44px;
-  height: 44px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: none;
   background: transparent;

@@ -5,6 +5,7 @@
   margin-bottom: 20px;
 }
 
+// Page Header - Integrated design
 .pageHeader {
   display: flex;
   align-items: flex-start;
@@ -48,6 +49,7 @@
   }
 }
 
+// Organizer Button - Compact and integrated
 .organizerButton {
   display: flex;
   align-items: center;
@@ -59,7 +61,7 @@
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
-  margin-top: 0.25rem;
+  margin-top: 0.25rem; // Slight offset to align better
   
   @include mixins.respond-below(md) {
     align-self: flex-start;
@@ -124,6 +126,7 @@
   flex-shrink: 0;
 }
 
+// Multiple organizers - stacked logos
 .organizerLogos {
   display: flex;
   align-items: center;

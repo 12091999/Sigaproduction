@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import {NavLink} from "react-router";
 import {Breadcrumbs, Burger} from '@mantine/core';
 import {t} from "@lingui/core/macro";
@@ -31,7 +31,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             <div className={classes.topBarMain}>
                 <div className={classes.burger}>
                     <Burger
-                        color={'var(--hi-text)'}
+                        color={'#fff'}
                         opened={sidebarOpen}
                         onClick={() => setSidebarOpen(!sidebarOpen)}
                         size={'sm'}
@@ -39,11 +39,10 @@ export const Topbar: React.FC<TopbarProps> = ({
                         aria-expanded={sidebarOpen}
                         aria-controls="app-manage-sidebar"
                     />
-                    <span className={classes.burgerLabel}>{t`Menu`}</span>
                 </div>
                 <div className={classes.logo}>
                     <NavLink to={ `/manage/events` }>
-                        <img src="/logos/cv-sigaproduction-icon.svg" alt="" />
+                        <img src="/logos/vc-sigaproduction-icon.svg" alt="" />
                         <span>{getConfig("VITE_APP_NAME", "CV.SIGAPRODUCTION")}</span>
                     </NavLink>
                 </div>

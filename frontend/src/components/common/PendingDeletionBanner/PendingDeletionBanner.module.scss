@@ -2,14 +2,15 @@
   position: sticky;
   top: 0;
   z-index: 11;
-  background: #fff1ef;
-  color: #7c201a;
+  background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+  color: white;
   padding: 0.75rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  border-bottom: 1px solid #e5aaa4;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border-bottom: 2px solid #b71c1c;
 
   @media (max-width: 768px) {
     flex-direction: column;

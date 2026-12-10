@@ -1,4 +1,4 @@
-﻿import React, {useEffect, useState} from "react";
+import React, {useEffect, useState} from "react";
 import {Outlet} from "react-router";
 import classes from './AppLayout.module.scss';
 import {Topbar} from "./Topbar";
@@ -34,8 +34,6 @@ const SidebarToggleButton: React.FC<SidebarToggleButtonProps> = ({open, onClick}
         <UnstyledButton
             className={open ? classes.sidebarOpen : classes.sidebarClose}
             onClick={onClick}
-            aria-expanded={open}
-            aria-controls="app-manage-sidebar"
         >
             <Icon size={16}/>
             <VisuallyHidden>{label}</VisuallyHidden>

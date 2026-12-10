@@ -1,4 +1,4 @@
-﻿import {t} from "@lingui/core/macro";
+import {t} from "@lingui/core/macro";
 import {NavLink, useParams} from "react-router";
 import {Badge, Button, Group, SimpleGrid, Text, TextInput} from "@mantine/core";
 import {
@@ -119,7 +119,8 @@ const OrderCard = ({order}: { order: Order }) => {
                 <Button
                     component={NavLink}
                     to={orderUrl}
-                    color="primary"
+                    variant="gradient"
+                    gradient={{ from: 'grape', to: 'pink', deg: 90 }}
                     size="sm"
                     leftSection={<IconExternalLink size={16}/>}
                 >
