@@ -91,13 +91,14 @@ func (s *catalogStore) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Could not read service payload: " + err.Error()})
 			return
 		}
-		if strings.TrimSpace(item.Name) == "" {
+		item.Name = strings.TrimSpace(item.Name)
+		item.Unit = strings.TrimSpace(item.Unit)
+		if item.Name == "" {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Service name is required"})
 			return
 		}
-		if strings.TrimSpace(item.Unit) == "" {
-			writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Service unit is required"})
-			return
+		if item.Unit == "" {
+			item.Unit = "paket"
 		}
 		item.ID, item.OrganizerID, item.ServiceCategory = s.nextID, organizerID, parts[3]
 		s.nextID++
@@ -131,13 +132,14 @@ func (s *catalogStore) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Could not read service payload: " + err.Error()})
 				return
 			}
-			if strings.TrimSpace(updated.Name) == "" {
+			updated.Name = strings.TrimSpace(updated.Name)
+			updated.Unit = strings.TrimSpace(updated.Unit)
+			if updated.Name == "" {
 				writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Service name is required"})
 				return
 			}
-			if strings.TrimSpace(updated.Unit) == "" {
-				writeJSON(w, http.StatusBadRequest, map[string]string{"message": "Service unit is required"})
-				return
+			if updated.Unit == "" {
+				updated.Unit = item.Unit
 			}
 			updated.ID, updated.OrganizerID, updated.ServiceCategory = item.ID, organizerID, parts[3]
 			if updated.ImageURL == nil {
@@ -215,7 +217,6 @@ func decodeBody(r *http.Request, target any) error {
 		return json.Unmarshal(encoded, target)
 	}
 	decoder := json.NewDecoder(io.LimitReader(r.Body, 1<<20))
-	decoder.DisallowUnknownFields()
 	if err := decoder.Decode(target); err != nil {
 		return err
 	}

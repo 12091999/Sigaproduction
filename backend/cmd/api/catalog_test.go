@@ -81,9 +81,25 @@ func TestCatalogRejectsInvalidCategoryAndPayload(t *testing.T) {
 	if badCategory.Code != http.StatusNotFound {
 		t.Fatalf("invalid category status = %d, want %d", badCategory.Code, http.StatusNotFound)
 	}
-	badPayload := request(t, store, http.MethodPost, "/organizers/42/services/studio-music", `{"name":"Missing unit"}`)
-	if badPayload.Code != http.StatusBadRequest {
-		t.Fatalf("invalid payload status = %d, want %d", badPayload.Code, http.StatusBadRequest)
+	defaultedUnit := request(t, store, http.MethodPost, "/organizers/42/services/studio-music", `{"name":"Service without unit"}`)
+	if defaultedUnit.Code != http.StatusCreated {
+		t.Fatalf("missing unit status = %d, want %d; body: %s", defaultedUnit.Code, http.StatusCreated, defaultedUnit.Body)
+	}
+	var response struct {
+		Data service `json:"data"`
+	}
+	if err := json.Unmarshal(defaultedUnit.Body.Bytes(), &response); err != nil {
+		t.Fatal(err)
+	}
+	if response.Data.Unit != "paket" {
+		t.Fatalf("default unit = %q, want %q", response.Data.Unit, "paket")
+	}
+
+	for category := range categories {
+		created := request(t, store, http.MethodPost, "/organizers/77/services/"+category, `{"name":"Category item"}`)
+		if created.Code != http.StatusCreated {
+			t.Fatalf("create for %s status = %d, want %d; body: %s", category, created.Code, http.StatusCreated, created.Body)
+		}
 	}
 }
 
