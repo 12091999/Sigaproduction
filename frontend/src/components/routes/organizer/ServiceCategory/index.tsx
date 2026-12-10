@@ -6,6 +6,7 @@ import {
 import {useDisclosure} from "@mantine/hooks";
 import {IconBook, IconBrandWhatsapp, IconCalendarEvent, IconEdit, IconMusic, IconPlus, IconSettings, IconShirt, IconTrash} from "@tabler/icons-react";
 import {useParams} from "react-router";
+import {isAxiosError} from "axios";
 import {t} from "@lingui/core/macro";
 import {PageBody} from "../../../common/PageBody";
 import {PageTitle} from "../../../common/PageTitle";
@@ -320,6 +321,14 @@ const blankForm = (category: ServiceCatalogCategory): ServiceForm => ({
     metadata: Object.fromEntries(configs[category].metadataFields.map(field => [field.key, ""])),
 });
 const formatPrice = (price: number) => price > 0 ? `Rp${price.toLocaleString("id-ID")}` : t`Konsultasi`;
+const getSaveErrorMessage = (error: unknown) => {
+    if (!isAxiosError(error)) return error instanceof Error ? error.message : t`Unknown error`;
+
+    const responseData = error.response?.data;
+    if (typeof responseData === "string") return responseData;
+    if (typeof responseData?.message === "string") return responseData.message;
+    return error.message;
+};
 
 export default function ServiceCategory() {
     const {organizerId, serviceCategory} = useParams();
@@ -356,8 +365,8 @@ export default function ServiceCategory() {
             await saveMutation.mutateAsync({organizerId, category: slug, itemId: editing?.id, payload: form});
             showSuccess(t`Catalog saved successfully`);
             modal.close();
-        } catch {
-            showError(t`Could not save the catalog item`);
+        } catch (error) {
+            showError(<>{t`Could not save the catalog item`}: {getSaveErrorMessage(error)}</>);
         }
     };
     const removeItem = async (item: ServiceCatalogItem) => {
